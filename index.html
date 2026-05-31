@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <Script>
+        /*Beginner Level
+    Task 1: Print All Products
+    Fetch all products and print them.
+    Output:
+    Title : ...
+    Price : ...*/
+
+    /*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    data.forEach(product => {
+      console.log("Title :", product.title);
+      console.log("Price :", product.price);
+      console.log("-------------------");
+    });
+
+  });*/
+
+     /*Task 2: Print Only Product Titles
+    Output:
+    Product 1
+    Product 2
+    Product 3
+    Use:
+    forEach()
+    or
+    map()*/
+
+
+    /*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    data.map(product => {
+      console.log(product.title);
+    });
+
+  });  */
+
+  /*Task 3: Print Total Products
+    Output:
+    Total Products : 20       */
+
+    /*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    console.log(data.length);   
+
+  });
+
+  //20  */
+
+
+  /*Task 4: Print All Categories
+    Output:
+    electronics
+    jewelery
+    men's clothing
+    women's clothing  */
+
+
+    /*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    data.forEach(product => {
+      console.log(product.category);
+    });
+
+  });
+
+  //output
+
+    electronics
+    jewelery
+    men's clothing
+    women's clothing   */
+
+   /* Task 5: Print Products Above $50
+    Use:
+    filter()
+    Output:
+    Product A - 109
+    Product B - 250  */
+
+    /*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let expensiveProducts = data.filter(product => product.price > 50);
+
+    expensiveProducts.forEach(product => {
+      console.log(product.title + " - " + product.price);
+    });
+
+  });
+
+  //output:
+    Product A - 109
+    Product B - 250  */
+
+
+    /*Intermediate Level
+    Task 6: Print Products Below $50
+    Use:
+    filter()  */
+
+    /*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let cheapProducts = data.filter(product => product.price < 50);
+
+    cheapProducts.forEach(product => {
+      console.log(product.title + " - " + product.price);
+    });
+
+  });  */
+
+  /*Task 7: Find First Product Above $100
+    Use:
+    find()
+    Output:
+    {
+    title:"...",
+ price:109
+}             */
+
+    /*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let results = data.filter(product => product.price > 100);
+
+    console.log(results);
+
+  });  */
+
+
+  /*Task 8: Search Product
+let searchText = "shirt";
+Find matching products.
+Use:
+includes()
+filter() */
+
+/*let searchText="shirt";
+
+fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let results=data.filter(product=>product.title.toLowerCase().includes(searchText.toLowerCase()));
+
+    console.log(results);
+
+  });  */
+
+/*Task 9: Count Electronics Products
+Output:
+Electronics Count : 6  */
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let electronics=data.filter(product=>product.category==="electronics");
+
+    console.log(electronics.length);
+
+  });
+
+  //6  */
+
+
+  /*Task 10: Print Highest Price Product
+    Use:
+    sort()
+    or
+    reduce()                   */
+
+    /*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let highest=data.reduce((max,product)=>{
+        return product.prize>max.prize ? product:max
+    });
+
+    console.log(highest);
+});                         */
+
+
+/*Task 11: Print Lowest Price Product
+Use:
+sort()
+or
+reduce()         */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let lowest = data.reduce((min, product) => {
+      return product.price < min.price ? product : min;
+    });
+
+    console.log(lowest);
+
+  });                            */
+
+
+/*Task 12: Calculate Total Price of All Products
+Use:
+reduce()
+Output:
+Total Price : XXXX  */
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let total = data.reduce((sum, product) => {
+      return sum + product.price;
+    }, 0);
+
+    console.log("Total Price :", total);
+
+  });
+ 
+  //3240           */      
+
+
+/*Task 13: Calculate Average Product Price
+Output:
+Average Price : XXX    */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let total = data.reduce((sum, product) => {
+      return sum + product.price;
+    }, 0);
+
+    let average = total / data.length;
+
+    console.log("Average Price :", average);
+
+  });   */
+
+/*Task 14: Print Product With Highest Rating
+Output:
+Title : ...
+Rating : 4.9  */
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let highestRating = data.reduce((max, product) => {
+      return product.rating.rate > max.rating.rate
+        ? product
+        : max;
+    });
+
+    console.log("Title :", highestRating.title);
+    console.log("Rating :", highestRating.rating.rate);
+
+  });
+
+  //4.8   */
+
+
+/*Task 15: Print Product With Lowest Rating
+Output:
+Title : ...
+Rating : 2.1  */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let highestRating = data.reduce((max, product) => {
+      return product.rating.rate < max.rating.rate
+        ? product
+        : max;
+    });
+
+    console.log("Title :", highestRating.title);
+    console.log("Rating :", highestRating.rating.rate);
+
+  });
+
+  //1.9              */
+
+
+  /*Advanced Level
+Task 16: Category Wise Product Count
+Output:
+electronics : 6
+jewelery : 4
+men's clothing : 4
+women's clothing : 6
+Use:
+reduce()          */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let counts = data.reduce((acc, product) => {
+
+      acc[product.category] = (acc[product.category] || 0) + 1;
+
+      return acc;
+
+    }, {});
+
+    console.log(counts);
+
+  });
+
+  //electronics
+: 
+6
+jewelery
+: 
+4
+men's clothing
+: 
+4
+women's clothing
+: 
+6                       */
+
+
+/*Task 17: Create Discounted Products
+Apply 10% discount.
+Output:
+[
+ {
+  title:"...",
+  oldPrice:100,
+  newPrice:90
+ }
+]
+Use:
+map()          */
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let discountedProducts = data.map(product => ({
+      title: product.title,
+      oldPrice: product.price,
+      newPrice: product.price * 0.9
+    }));
+
+    console.log(discountedProducts);
+
+  });
+
+  
+  //output
+
+  /*[
+  {
+    title: "Product A",
+    oldPrice: 100,
+    newPrice: 90
+  }
+]                       */
+
+/*Task 19: Sort Products High To Low
+Use:
+sort((a,b)=>b.price-a.price)      */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let sortedProducts = data.sort(
+      (a, b) => b.price - a.price
+    );
+
+    console.log(sortedProducts);
+
+  }); */
+
+/*Task 20: Check Any Product Above $500
+Use:
+some()
+Output:
+true    */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let result = data.some(
+      product => product.price > 500
+    );
+
+    console.log(result);
+
+  });                           */
+
+/*Task 21: Check All Products Above Rating 3
+Use:
+every()
+Output:
+true / false      */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let result = data.every(
+      product => product.rating.rate > 3
+    );
+
+    console.log(result);
+
+  });
+
+  //false           */
+
+  /*Task 22: Print Top 5 Costliest Products
+Output:
+Product A
+Product B
+Product C
+Product D
+Product E       */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let top5 = data
+      .sort((a, b) => b.price - a.price)
+      .slice(0, 5);
+
+    top5.forEach(product => {
+      console.log(product.title);
+    });
+
+  });      */
+
+
+  /*Task 23: Print Top 5 Rated Products
+Sort by rating and print first 5.   */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let top5Rated = data
+      .sort((a, b) => b.rating.rate - a.rating.rate)
+      .slice(0, 5);
+
+    top5Rated.forEach(product => {
+      console.log(product.title);
+    });
+
+  });      */
+
+
+  /*Task 24: Group Products By Category
+Output:
+{
+ electronics:[...],
+ jewelery:[...],
+ men's clothing:[...]
+}     */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let groupedProducts = data.reduce((acc, product) => {
+
+      if (!acc[product.category]) {
+        acc[product.category] = [];
+      }
+
+      acc[product.category].push(product);
+
+      return acc;
+
+    }, {});
+
+    console.log(groupedProducts);
+
+  }); */
+
+
+  /* 25: Convert Product Prices To INR
+Assume:
+1 USD = 85 INR
+Output:
+Title : ...
+Price : ₹8500 */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let productsInINR = data.map(product => ({
+      title: product.title,
+      price: `₹${product.price * 85}`
+    }));
+
+    productsInINR.forEach(product => {
+      console.log(`Title : ${product.title}`);
+      console.log(`Price : ${product.price}`);
+    });
+
+  }); */
+
+
+  /*Real-Time Company Tasks
+Task 26: Amazon Product Filter
+Conditions:
+Price < 500
+Rating > 4
+Category = electronics
+Output matching products.  */
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let results = data.filter(product =>
+      product.price < 500 &&
+      product.rating.rate > 4 &&
+      product.category === "electronics"
+    );
+
+    results.forEach(product => {
+      console.log(product.title);
+    });
+
+  });   */
+
+
+  /*Task 27: Best Seller Product
+Find:
+Highest Rating  */
+
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let bestSeller = data.reduce((max, product) =>
+      product.rating.rate > max.rating.rate
+        ? product
+        : max
+    );
+
+    console.log(bestSeller);
+
+  });  */
+
+  /*Task 28: Product Analytics Dashboard
+Output:
+Total Products :
+Total Categories :
+Highest Price Product :
+Lowest Price Product :
+Average Price :
+Best Rated Product :  */
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let totalProducts = data.length;
+
+    let totalCategories = [...new Set(
+      data.map(product => product.category)
+    )].length;
+
+    let highestPriceProduct = data.reduce((max, product) =>
+      product.price > max.price ? product : max
+    );
+
+    let lowestPriceProduct = data.reduce((min, product) =>
+      product.price < min.price ? product : min
+    );
+
+    let totalPrice = data.reduce((sum, product) =>
+      sum + product.price, 0
+    );
+
+    let averagePrice = totalPrice / data.length;
+
+    let bestRatedProduct = data.reduce((best, product) =>
+      product.rating.rate > best.rating.rate
+        ? product
+        : best
+    );
+
+    console.log("Total Products :", totalProducts);
+    console.log("Total Categories :", totalCategories);
+    console.log("Highest Price Product :", highestPriceProduct.title);
+    console.log("Lowest Price Product :", lowestPriceProduct.title);
+    console.log("Average Price :", averagePrice);
+    console.log("Best Rated Product :", bestRatedProduct.title);
+
+  });  */
+
+  /*Task 29: Inventory Report
+Output:
+Expensive Products :
+Affordable Products :
+Electronics :
+Jewellery :
+Mens Clothing :
+Womens Clothing :  */
+
+/*fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let expensiveProducts = data.filter(
+      product => product.price > 100
+    );
+
+    let affordableProducts = data.filter(
+      product => product.price <= 100
+    );
+
+    let electronics = data.filter(
+      product => product.category === "electronics"
+    );
+
+    let jewellery = data.filter(
+      product => product.category === "jewelery"
+    );
+
+    let mensClothing = data.filter(
+      product => product.category === "men's clothing"
+    );
+
+    let womensClothing = data.filter(
+      product => product.category === "women's clothing"
+    );
+
+    console.log("Expensive Products :", expensiveProducts.length);
+    console.log("Affordable Products :", affordableProducts.length);
+    console.log("Electronics :", electronics.length);
+    console.log("Jewellery :", jewellery.length);
+    console.log("Mens Clothing :", mensClothing.length);
+    console.log("Womens Clothing :", womensClothing.length);
+
+  });  */
+
+  /*Task 30: Complete Admin Dashboard (Interview Level)
+Build a report:
+==============================
+
+TOTAL PRODUCTS :
+TOTAL CATEGORIES :
+TOTAL PRICE :
+AVERAGE PRICE :
+
+HIGHEST PRICE PRODUCT :
+LOWEST PRICE PRODUCT :
+
+BEST RATED PRODUCT :
+LOWEST RATED PRODUCT :
+
+PRODUCTS ABOVE $100 :
+PRODUCTS BELOW $50 :
+
+CATEGORY COUNTS :
+
+==============================
+Methods You Must Practice
+fetch()
+then()
+catch()
+finally()
+
+forEach()
+map()
+filter()
+find()
+reduce()
+some()
+every()
+sort()
+
+includes()  */
+
+fetch("https://fakestoreapi.com/products")
+  .then(response => response.json())
+  .then(data => {
+
+    let totalProducts = data.length;
+
+    let totalCategories = [...new Set(
+      data.map(product => product.category)
+    )].length;
+
+    let totalPrice = data.reduce(
+      (sum, product) => sum + product.price, 0
+    );
+
+    let averagePrice = totalPrice / totalProducts;
+
+    let highestPriceProduct = data.reduce(
+      (max, product) =>
+        product.price > max.price ? product : max
+    );
+
+    let lowestPriceProduct = data.reduce(
+      (min, product) =>
+        product.price < min.price ? product : min
+    );
+
+    let bestRatedProduct = data.reduce(
+      (best, product) =>
+        product.rating.rate > best.rating.rate
+          ? product
+          : best
+    );
+
+    let lowestRatedProduct = data.reduce(
+      (low, product) =>
+        product.rating.rate < low.rating.rate
+          ? product
+          : low
+    );
+
+    let productsAbove100 = data.filter(
+      product => product.price > 100
+    );
+
+    let productsBelow50 = data.filter(
+      product => product.price < 50
+    );
+
+    let categoryCounts = data.reduce((acc, product) => {
+      acc[product.category] =
+        (acc[product.category] || 0) + 1;
+      return acc;
+    }, {});
+
+    console.log("==============================");
+    console.log("TOTAL PRODUCTS :", totalProducts);
+    console.log("TOTAL CATEGORIES :", totalCategories);
+    console.log("TOTAL PRICE :", totalPrice);
+    console.log("AVERAGE PRICE :", averagePrice);
+
+    console.log(
+      "HIGHEST PRICE PRODUCT :",
+      highestPriceProduct.title
+    );
+
+    console.log(
+      "LOWEST PRICE PRODUCT :",
+      lowestPriceProduct.title
+    );
+
+    console.log(
+      "BEST RATED PRODUCT :",
+      bestRatedProduct.title
+    );
+
+    console.log(
+      "LOWEST RATED PRODUCT :",
+      lowestRatedProduct.title
+    );
+
+    console.log(
+      "PRODUCTS ABOVE $100 :",
+      productsAbove100.length
+    );
+
+    console.log(
+      "PRODUCTS BELOW $50 :",
+      productsBelow50.length
+    );
+
+    console.log("CATEGORY COUNTS :");
+
+    for(let category in categoryCounts){
+      console.log(
+        category,
+        ":",
+        categoryCounts[category]
+      );
+    }
+
+    console.log("==============================");
+
+  })
+  .catch(error => {
+    console.log("Error :", error);
+  })
+  .finally(() => {
+    console.log("Report Generated");
+  });
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </Script>
+    
+</body>
+</html>
